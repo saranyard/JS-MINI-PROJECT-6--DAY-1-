@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <pre><h2>
+        Mini Project 6: Simple Interest Calculator
+Scenario: A calculator to compute simple interest based on user input.
+Requirements:
+1. Input: Principal amount, rate, time.
+2. Formula: SI = (P × R × T) / 100
+3. Output: Show interest and total amount payable.
+4. Bonus: Use prompt() for user input and alert() for output (browser
+environment).
+    </h2></pre>
+
+
+
+    <script>
+        let p=Number(prompt("Enter Principal Amount"));
+        let r=Number(prompt("Enter the rate of interest:"));
+        let t=Number(prompt("Enter Years:"));
+
+        let si=(p*r*t)/100;
+        let total=p+si;
+
+        alert(`Simple Interest:${si}\n Total Amount Payable: ${total}`);
+    </script>
+</body>
+</html>

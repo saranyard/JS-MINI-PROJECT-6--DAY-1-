@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Online Food Ordering System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 30px;
+        }
+
+        .orderbox {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        button {
+            margin: 5px 0;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .delivered {
+            color: green;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <pre><h2>   Mini Project : 1 Online Food Ordering System
+Requirements:
+1. Store and Manage Order Details:
+The system should store restaurant name, order number, food items,
+total price, and delivery status using appropriate data types (String,
+Number, Array, Boolean).
+2. Display Order Summary:
+The program should print all order details in a structured format for users.
+3. Update Order Status:
+The isDelivered status should be modifiable to track real-time delivery (
+false → true when delivered).
+4. Support Multiple Items:
+ The items array should allow adding and removing food items, ensuring
+flexibility for different types of food orders. Real-World Usage: Zomato, Swiggy,
+Uber Eats</h2></pre>
+  
+
+
+    <div class="orderbox">
+
+        <div id="output"></div>
+
+        <button onclick="addItem()">Add New Item</button>
+        <button onclick="removeItem()">Remove Last Item</button>
+        <button onclick="status()">Delivery Status</button>
+
+
+
+    </div>
+
+    <script>
+        let order = {
+            restaurentName: "Zomato",
+            orderNumber: 101,
+            items: [],
+            totalPrice: 0,
+            isDelivered: false
+        };
+
+
+        function addItem() {
+            let newItem = prompt("Enter Item");
+            let price = Number(prompt("Enter the price of that item"))
+            if (newItem && price) {
+                order.items.push({ name: newItem, price: price })
+                order.totalPrice +=price;
+                displayOrder();
+            }
+        }
+
+        function removeItem() {
+            if (order.items.length > 0) {
+                let removedItem = order.items.pop();
+                order.totalPrice -=removedItem.price;
+                displayOrder();
+            }
+        }
+
+        function status()
+        {
+            order.isDelivered=!order.isDelivered;
+            displayOrder();
+        }
+
+        function displayOrder()
+        {
+            let a=order.items.map(item=>item.name).join(", ");
+            document.getElementById("output").innerHTML=`
+            <p><b>Restaurant Name :</b> ${order.restaurentName}</p>
+            <p><b>Order Number :</b> ${order.orderNumber}</p>
+            <p><b>Items : </b> ${a || "No Items Added"}</p>
+            <p><b>Total Price:</b> ${order.totalPrice}</p>
+            <p>
+                <span class=${order.isDelivered ? 'delivered' : 'pending'}>
+                    ${order.isDelivered ? "Delivered" : "Pending" }</span></p>
+            
+
+            `;
+                }
+        displayOrder();
+    </script>
+
+
+
+
+
+</body>
+
+</html>

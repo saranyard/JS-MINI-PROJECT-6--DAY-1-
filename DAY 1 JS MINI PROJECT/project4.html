@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Online Food Ordering System</title>
+    <style>
+      
+        button {
+            margin: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <pre><h2>
+        Mini project 4: Online Food Ordering System
+Requirements :
+1. Store and Manage Order Details:
+The system should store restaurant name, order number, list of items, total price,
+and delivery status using appropriate data types (String, Number,
+Array, Boolean).
+2. Display Order Summary:
+The program should print all order details to the console, ensuring a structured
+and readable format for users.
+3. Update Order Status:
+The isDelivered status should be modifiable to reflect real-time order tracking
+(e.g., change false to true when the order is delivered). 4️
+. Support Multiple Items:
+The items array should allow adding and removing items, ensuring flexibility for
+different types of food orders
+    </h2></pre>
+
+
+    <div id=output>
+
+
+    </div>
+
+    <button onclick="add()">Add Item</button>
+    <button onclick="remove()">Remove Item</button>
+    <button onclick="status()">Devlivery Status</button>
+    <script>
+        const food =
+        {
+            restaurentName: "Swiggy",
+            orderNumber: 1,
+            items: [],
+            totalPrice: 0,
+            isDelivered: false
+        };
+
+
+        displayOrder()
+        function displayOrder() {
+            const a = food.items.map(i => i.name).join(", ");
+            const output = document.getElementById("output");
+            output.innerHTML = `
+        <p><b>Restaurent Name:</b> ${food.restaurentName}</p>
+        <p><b>Order Id:</b> ${food.orderNumber}</p>
+        <p><b>Order Items:</b> ${a}</p>
+        <p><b>Total Price:</b>${food.totalPrice}</p>
+        <p><b>Status:</b>${food.isDelivered}</p>
+        <p>${food.isDelivered ? "Delivered" : "Pending"}</p>   `;
+
+            console.log("Current Order:", food);
+
+        }
+
+
+        function add() {
+            let itemName = prompt("Enter item:");
+            let price = Number(prompt("Enter the price:"))
+            if (itemName && !isNaN(price)) {
+                food.items.push({ name: itemName, price: price });
+                food.totalPrice += price;
+                displayOrder()
+            } else {
+                alert("Invalid input. Please enter item name and valid price.");
+            }
+        }
+
+
+        function remove() {
+            if (food.items.length > 0) {
+                const removedItem = food.items.pop();
+                food.totalPrice -= removedItem.price;
+                displayOrder();
+            }
+        }
+
+        function status() {
+            food.isDelivered = !food.isDelivered;
+            displayOrder();
+        }
+    </script>
+
+
+
+</body>
+
+</html>

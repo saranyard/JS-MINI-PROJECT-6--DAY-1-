@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mini Project 3: E-Commerce Shopping Cart</title>
+</head>
+
+<body>
+
+      <div id="prod">
+
+    </div>
+
+    <div id="output">
+
+    </div>
+
+    <script>
+        let products = [
+            { id: 1, name: "Jeans", price: 1000 },
+            { id: 2, name: "Shoe", price: 500 },
+            { id: 3, name: "T-Shirt", price: 300 }
+
+        ];
+
+        let cart = [];
+        const p = document.getElementById("prod");
+        products.forEach(products => {
+            const div = document.createElement('div');
+
+            div.innerHTML = `
+            <p><b>Product ID:</b> ${products.id}</p>
+
+            <p><b>Product Name:</b> ${products.name}</p>
+            <p><b>Product Price:</b>${products.price}</p>
+            <button onclick="addToCart(${products.id})">Add to Cart</button>
+            `;
+            p.appendChild(div);
+        })
+
+
+
+        function addToCart(id) {
+            const selectedProduct = products.find(p => p.id === id);
+            cart.push(selectedProduct);
+            showCart();
+        }
+
+
+        function showCart() {
+            const output = document.getElementById("output");
+            output.innerHTML = "";
+
+            if (cart.length === 0) {
+                output.innerHTML = "Cart is empty";
+                return;
+            }
+
+            let total = 0;
+
+            cart.forEach(item => {
+                output.innerHTML += `
+          <p>${item.name} - ₹${item.price}</p>
+        `;
+                total += item.price;
+            });
+
+            output.innerHTML += `<b>Total: ₹${total}</b>`;
+        }
+    </script>
+</body>
+
+</html>
